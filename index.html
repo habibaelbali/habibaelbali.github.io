@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habiba El Bali · Data analyst junior, santé</title>
+<meta name="description" content="Portfolio de Habiba El Bali : projets d'analyse de données de santé (Python, SQL, R).">
+<style>
+:root{--marine:#2D5E71;--corail:#547C9A;--teal:#8FB0C4;--encre:#16283D;--mute:#5B6B7D;--fond:#F4F6F8}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--encre);background:var(--fond);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:var(--marine);color:#fff;padding:44px 0 40px}
+.kick{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(2rem,5vw,3rem);margin:6px 0 4px;line-height:1.1}
+.titre{font-size:1.2rem;font-weight:600;color:#C3D1DB;margin:0 0 14px}
+.pitch{max-width:640px;margin:0 0 20px;font-size:1.05rem;opacity:.95}
+.liens{display:flex;flex-wrap:wrap;gap:10px}
+.liens a{padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);text-decoration:none;font-weight:600;font-size:.92rem}
+.liens a:hover{background:#fff;color:var(--marine)}
+main.wrap{padding:34px 20px 20px}
+h2{font-size:1.4rem;color:var(--marine);margin:0 0 16px}
+.projets{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px}
+.carte{background:#fff;border-radius:14px;padding:22px 24px;box-shadow:0 2px 10px rgba(15,42,74,.08);border-top:5px solid var(--corail);display:flex;flex-direction:column}
+.carte.en-cours{border-top-color:var(--teal)}
+.statut{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--marine)}
+.en-cours .statut{color:var(--corail)}
+.carte h3{margin:4px 0 8px;font-size:1.2rem;color:var(--marine)}
+.carte p{margin:0 0 12px;color:var(--encre)}
+.resultat{font-size:.95rem;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.tags span{background:#E3EBF1;color:var(--marine);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.actions a,.actions .off{padding:8px 14px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none}
+.actions a.p{background:var(--marine);color:#fff}
+.actions a.s{border:1.5px solid var(--marine);color:var(--marine)}
+.actions a:hover{opacity:.85}
+.actions .off{border:1.5px dashed #B8C2CF;color:var(--mute)}
+.comp{display:flex;flex-wrap:wrap;gap:8px}
+.comp span{background:#fff;border:1px solid #D9E0E8;padding:5px 12px;border-radius:8px;font-size:.9rem}
+section+section{margin-top:34px}
+footer{padding:30px 0 40px;color:var(--mute);font-size:.85rem}
+@media(max-width:520px){.projets{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kick" id="kick"></div>
+  <h1 id="nom"></h1>
+  <p class="titre" id="titre"></p>
+  <p class="pitch" id="pitch"></p>
+  <div class="liens" id="liens"></div>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>Projets</h2>
+    <div class="projets" id="projets"></div>
+  </section>
+  <section>
+    <h2>Outils</h2>
+    <div class="comp" id="outils"></div>
+  </section>
+</main>
+
+<footer><div class="wrap" id="pied"></div></footer>
+
+<script>
+/* ============================================================================
+   POUR METTRE LA PAGE À JOUR, ON NE MODIFIE QUE CE BLOC.
+   - Nouveau projet : copier un bloc entre { } dans PROJETS et changer les textes.
+   - statut : "terminé" (carte corail) ou "en cours" (carte verte).
+   - liens : une liste de { texte, url, principal }. Sans lien : liste vide [].
+   ============================================================================ */
+const PROFIL = {
+  nom: "Habiba El Bali",
+  kick: "Portfolio",
+  titre: "Data analyst junior · données de santé",
+  pitch: "J'analyse des données de santé avec Python, SQL et R. J'aime partir d'une question simple, vérifier ce que les chiffres montrent vraiment, et le restituer de façon claire.",
+  liens: [
+    { texte: "GitHub", url: "https://github.com/habibaelbali" },
+    { texte: "LinkedIn", url: "https://www.linkedin.com/in/habiba-el-bali" },
+    { texte: "E-mail", url: "mailto:habibaelbali@gmail.com" }
+  ]
+};
+
+const PROJETS = [
+  {
+    titre: "Rendez-vous médicaux manqués : qui s'absente, et dans quelles conditions ?",
+    statut: "terminé",
+    description: "Analyse de 110 521 rendez-vous médicaux d'un jeu de données public : environ 1 sur 5 n'est pas honoré. Le délai d'attente est le facteur le plus lié aux absences, et la comparaison brute du SMS de rappel est trompeuse.",
+    resultat: "Nettoyage et analyse (pandas, SQL), contrôle des biais, régression logistique, tableau de bord interactif et synthèse d'une page.",
+    tags: ["Python", "pandas", "SQL", "statsmodels", "HTML/JS"],
+    liens: [
+      { texte: "Tableau de bord", url: "https://habibaelbali.github.io/missed_appointment/", principal: true },
+      { texte: "Synthèse en une page", url: "https://habibaelbali.github.io/missed_appointment/synthese.html" },
+      { texte: "Code et notebook", url: "https://github.com/habibaelbali/missed_appointment" }
+    ]
+  },
+  {
+    titre: "Tableau de bord de l'activité d'un service d'obstétrique",
+    statut: "terminé",
+    description: "Application R/Shiny réalisée avec Manel Ismail pendant notre M1 DSS, reprise et améliorée en décembre 2026 : activité mensuelle (accouchements, césariennes, HPP), analyse des césariennes (types, durée selon l'urgence) et évolution de 2005 à 2021 (5 217 accouchements en 2021).",
+    resultat: "Chaque graphique est accompagné d'une lecture calculée à partir des données et d'un lexique. Les résultats sont présentés comme des associations, pas comme des causes. Seuls des indicateurs agrégés sont affichés.",
+    tags: ["R", "Shiny", "ggplot2", "dplyr"],
+    liens: [
+      { texte: "Tableau de bord", url: "https://habiba-elbali.shinyapps.io/dashboard_obstetrique/", principal: true }
+    ]
+  }
+];
+
+const OUTILS = ["Python", "pandas", "SQL (SQLite)", "matplotlib", "statsmodels", "R", "Shiny", "ggplot2", "Git et GitHub", "Jupyter"];
+
+const PIED = "© Habiba El Bali. Les projets utilisent des données publiques ou des indicateurs agrégés.";
+
+/* ============================ affichage (ne pas toucher) ============================ */
+const $ = id => document.getElementById(id);
+const el = (tag, attrs = {}, texte = "") => {
+  const e = document.createElement(tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (texte) e.textContent = texte;
+  return e;
+};
+
+$("kick").textContent = PROFIL.kick;
+$("nom").textContent = PROFIL.nom;
+$("titre").textContent = PROFIL.titre;
+$("pitch").textContent = PROFIL.pitch;
+PROFIL.liens.forEach(l => $("liens").appendChild(el("a", { href: l.url, rel: "noopener" }, l.texte)));
+
+PROJETS.forEach(p => {
+  const c = el("article", { class: "carte" + (p.statut === "en cours" ? " en-cours" : "") });
+  c.appendChild(el("div", { class: "statut" }, p.statut));
+  c.appendChild(el("h3", {}, p.titre));
+  c.appendChild(el("p", {}, p.description));
+  if (p.resultat) c.appendChild(el("p", { class: "resultat" }, p.resultat));
+  const tags = el("div", { class: "tags" });
+  p.tags.forEach(t => tags.appendChild(el("span", {}, t)));
+  c.appendChild(tags);
+  const act = el("div", { class: "actions" });
+  if (p.liens.length === 0) act.appendChild(el("span", { class: "off" }, "Liens bientôt disponibles"));
+  p.liens.forEach(l => act.appendChild(el("a", { href: l.url, class: l.principal ? "p" : "s", rel: "noopener" }, l.texte)));
+  c.appendChild(act);
+  $("projets").appendChild(c);
+});
+
+OUTILS.forEach(o => $("outils").appendChild(el("span", {}, o)));
+$("pied").textContent = PIED;
+</script>
+</body>
+</html>
