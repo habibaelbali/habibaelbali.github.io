@@ -102,9 +102,9 @@ const PROJETS = [
   {
     titre: "Tableau de bord de l'activité d'un service d'obstétrique",
     statut: "terminé",
-    description: "Tableau de bord R Shiny sur les césariennes dans un service d'obstétrique. Entre 2005 et 2021, leur nombre passe de 768 à 1 079 par an (+40 %). On y voit comment elles sont décidées, combien de temps elles durent en urgence, et si les mois chargés changent quelque chose.",
-    resultat: "Chaque page répond à une question précise. Les résultats sont présentés comme des liens observés, pas comme des causes.",
-    tags: ["R", "Shiny", "ggplot2", "dplyr"],
+    description: "Analyse de l'activité d'un service d'obstétrique entre 2005 et 2021 : le nombre de césariennes passe de 768 à 1 079 par an (+40 %). Près d'une césarienne sur deux est décidée en cours de travail, et les mois très chargés n'ont pas nettement plus de césariennes.",
+    resultat: "Analyse par année et par mois (dplyr), régression logistique pour la tendance, tableau de bord interactif et synthèse d'une page.",
+    tags: ["R", "Shiny", "ggplot2", "dplyr", "Python"],
     liens: [
       { texte: "Tableau de bord", url: "https://habiba-elbali.shinyapps.io/obstetrique_cesariennes/", principal: true },
       { texte: "Synthèse en une page", url: "synthese_obstetrique.html" }
@@ -114,7 +114,7 @@ const PROJETS = [
 
 const OUTILS = ["Python", "pandas", "SQL (SQLite)", "matplotlib", "statsmodels", "R", "Shiny", "ggplot2", "Git et GitHub", "Jupyter"];
 
-const PIED = "© Habiba El Bali. Les projets utilisent des données publiques ou des indicateurs agrégés.";
+const PIED = "© Habiba El Bali";
 
 /* ============================ affichage (ne pas toucher) ============================ */
 const $ = id => document.getElementById(id);
