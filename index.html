@@ -102,10 +102,12 @@ const PROJETS = [
   {
     titre: "Tableau de bord de l'activité d'un service d'obstétrique",
     statut: "terminé",
-    description: "Tableau de bord R Shiny sur l'activité d'un service d'obstétrique : le nombre de césariennes passe de 768 en 2005 à 1 079 en 2021 (+40 %). Il suit l'évolution, la décision (programmée ou en cours de travail), la durée en urgence et l'effet des mois chargés. Projet de master en binôme, repris et amélioré en décembre 2026.",
+    description: "Tableau de bord R Shiny sur l'activité d'un service d'obstétrique : le nombre de césariennes passe de 768 en 2005 à 1 079 en 2021 (+40 %). Il suit l'évolution, la décision (programmée ou en cours de travail), la durée en urgence et l'effet des mois chargés. Projet repris et amélioré en décembre 2026.",
     resultat: "Chaque page répond à une question avec une phrase simple et un détail statistique. Une synthèse d'une page est générée par un script Python. Les résultats sont présentés comme des associations, pas comme des causes, à partir d'indicateurs agrégés.",
     tags: ["R", "Shiny", "ggplot2", "dplyr"],
-    liens: []   // le lien sera ajouté quand la nouvelle version sera publiée
+    liens: [
+      { texte: "Tableau de bord", url: "https://habiba-elbali.shinyapps.io/obstetrique_cesariennes/", principal: true }
+    ]
   }
 ];
 
