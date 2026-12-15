@@ -78,7 +78,7 @@ const PROFIL = {
   nom: "Habiba El Bali",
   kick: "Portfolio",
   titre: "Data analyst junior · données de santé",
-  pitch: "J'analyse des données de santé avec Python, SQL et R. J'aime partir d'une question simple, vérifier ce que les chiffres montrent vraiment, et le restituer de façon claire.",
+  pitch: "Je me forme à l'analyse de données de santé avec Python, SQL et R : bien analysées, ces données aident à mieux organiser les soins. Je pars d'une question concrète, je vérifie ce que les chiffres montrent vraiment, puis je l'explique clairement.",
   liens: [
     { texte: "GitHub", url: "https://github.com/habibaelbali" },
     { texte: "LinkedIn", url: "https://www.linkedin.com/in/habiba-el-bali" },
@@ -90,7 +90,7 @@ const PROJETS = [
   {
     titre: "Rendez-vous médicaux manqués : qui s'absente, et dans quelles conditions ?",
     statut: "terminé",
-    description: "Analyse de 110 521 rendez-vous médicaux d'un jeu de données public : environ 1 sur 5 n'est pas honoré. Le délai d'attente est le facteur le plus lié aux absences, et la comparaison brute du SMS de rappel est trompeuse.",
+    description: "Analyse de 110 521 rendez-vous médicaux d'un jeu de données public : environ 1 sur 5 n'est pas honoré. Le délai d'attente est ce qui est le plus associé aux absences. L'effet apparent du SMS de rappel est à lire avec prudence.",
     resultat: "Nettoyage et analyse (pandas, SQL), contrôle des biais, régression logistique, tableau de bord interactif et synthèse d'une page.",
     tags: ["Python", "pandas", "SQL", "statsmodels", "HTML/JS"],
     liens: [
@@ -102,12 +102,10 @@ const PROJETS = [
   {
     titre: "Tableau de bord de l'activité d'un service d'obstétrique",
     statut: "terminé",
-    description: "Application R/Shiny réalisée avec Manel Ismail pendant notre M1 DSS, reprise et améliorée en décembre 2026 : activité mensuelle (accouchements, césariennes, HPP), analyse des césariennes (types, durée selon l'urgence) et évolution de 2005 à 2021 (5 217 accouchements en 2021).",
-    resultat: "Chaque graphique est accompagné d'une lecture calculée à partir des données et d'un lexique. Les résultats sont présentés comme des associations, pas comme des causes. Seuls des indicateurs agrégés sont affichés.",
+    description: "Tableau de bord R Shiny sur l'activité d'un service d'obstétrique : le nombre de césariennes passe de 768 en 2005 à 1 079 en 2021 (+40 %). Il suit l'évolution, la décision (programmée ou en cours de travail), la durée en urgence et l'effet des mois chargés. Projet de master en binôme, repris et amélioré en décembre 2026.",
+    resultat: "Chaque page répond à une question avec une phrase simple et un détail statistique. Une synthèse d'une page est générée par un script Python. Les résultats sont présentés comme des associations, pas comme des causes, à partir d'indicateurs agrégés.",
     tags: ["R", "Shiny", "ggplot2", "dplyr"],
-    liens: [
-      { texte: "Tableau de bord", url: "https://habiba-elbali.shinyapps.io/dashboard_obstetrique/", principal: true }
-    ]
+    liens: []   // le lien sera ajouté quand la nouvelle version sera publiée
   }
 ];
 
