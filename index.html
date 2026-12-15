@@ -78,7 +78,7 @@ const PROFIL = {
   nom: "Habiba El Bali",
   kick: "Portfolio",
   titre: "Data analyst junior · données de santé",
-  pitch: "Je me forme à l'analyse de données de santé avec Python, SQL et R : bien analysées, ces données aident à mieux organiser les soins. Je pars d'une question concrète, je vérifie ce que les chiffres montrent vraiment, puis je l'explique clairement.",
+  pitch: "Je construis des analyses de données de santé, de la question de départ à l'interprétation des résultats, avec Python, SQL et R.",
   liens: [
     { texte: "GitHub", url: "https://github.com/habibaelbali" },
     { texte: "LinkedIn", url: "https://www.linkedin.com/in/habiba-el-bali" },
@@ -102,11 +102,12 @@ const PROJETS = [
   {
     titre: "Tableau de bord de l'activité d'un service d'obstétrique",
     statut: "terminé",
-    description: "Tableau de bord R Shiny sur l'activité d'un service d'obstétrique : le nombre de césariennes passe de 768 en 2005 à 1 079 en 2021 (+40 %). Il suit l'évolution, la décision (programmée ou en cours de travail), la durée en urgence et l'effet des mois chargés. Projet repris et amélioré en décembre 2026.",
-    resultat: "Chaque page répond à une question avec une phrase simple et un détail statistique. Une synthèse d'une page est générée par un script Python. Les résultats sont présentés comme des associations, pas comme des causes, à partir d'indicateurs agrégés.",
+    description: "Tableau de bord R Shiny sur les césariennes dans un service d'obstétrique. Entre 2005 et 2021, leur nombre passe de 768 à 1 079 par an (+40 %). On y voit comment elles sont décidées, combien de temps elles durent en urgence, et si les mois chargés changent quelque chose.",
+    resultat: "Chaque page répond à une question précise. Les résultats sont présentés comme des liens observés, pas comme des causes.",
     tags: ["R", "Shiny", "ggplot2", "dplyr"],
     liens: [
-      { texte: "Tableau de bord", url: "https://habiba-elbali.shinyapps.io/obstetrique_cesariennes/", principal: true }
+      { texte: "Tableau de bord", url: "https://habiba-elbali.shinyapps.io/obstetrique_cesariennes/", principal: true },
+      { texte: "Synthèse en une page", url: "synthese_obstetrique.html" }
     ]
   }
 ];
